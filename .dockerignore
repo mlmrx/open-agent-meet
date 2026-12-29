@@ -4,3 +4,7 @@
 !app.js
 !index.html
 !style.css
+
+!pan/
+!pan/**
+!package.json

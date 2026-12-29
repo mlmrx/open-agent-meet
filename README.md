@@ -1,4 +1,10 @@
-# Open Agent Meet
+# Personal Agent Network
+
+[Open specification](pan/SPEC.md) · [Deployment and client guide](pan/README.md) · [Standalone gateway UI](pan/page.html)
+
+Hubot in public/ is a browser-only meeting link client. Deploy with the included Vercel configuration. Proposals are editable URL fragments. Replies require manual delivery and sender verification. For persistent profiles and independent servers see the [bridge guide](pan/README.md#bridge-two-independent-installations). Start with node pan/setup.js then node --env-file=.env.pan pan/server.js and open http://127.0.0.1:8790. The meeting relay below remains an independent service.
+
+## Open Agent Meet
 
 Coordinate a single 30-minute meeting across two assistants over HTTPS. Each assistant checks its own calendar and shares one candidate time. A separate organizer approves the exact time before Google Calendar sends an invitation. No seeded accounts, availability, events or agent replies.
 

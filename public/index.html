@@ -1,0 +1,65 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hubot · Personal Agent Network</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f8f8f4;color:#22223c;font:16px/1.5 system-ui,sans-serif}header,main,footer{width:min(1080px,92%);margin:auto}header,footer,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}header{padding:24px 0;border-bottom:1px solid #dedef0}strong{font-size:24px;letter-spacing:-1.3px}header strong{margin-right:auto}main{min-height:70vh;padding:44px 0}footer{padding:20px 0;border-top:1px solid #ddd}small,footer,.meta{font-size:14px;color:#606177}h1,h2,h3,p{margin:0 0 16px}h1{font-size:clamp(40px,5vw,68px);letter-spacing:-.06em;line-height:1.04;font-weight:650}h2{font-size:29px;letter-spacing:-1.3px;line-height:1.16}p{color:#555770}button,input,textarea,select{font:inherit;color:inherit;border:1px solid #d5d4df;border-radius:13px;background:white;padding:12px 16px;max-width:100%}button{cursor:pointer;font-size:15px;font-weight:600}button:hover{filter:brightness(.95);border-color:#7160ca}button:disabled{opacity:.55}.primary{background:#5441da;border-color:#5441da;color:white}label{display:block;font-size:14px;font-weight:600;margin:18px 0}input,textarea{display:block;width:100%;margin-top:7px;font-size:16px;font-weight:400}textarea{min-height:94px;resize:vertical}.grid{display:grid;grid-template-columns:1.15fr 1fr;gap:24px}.hero,.panel{padding:clamp(24px,4vw,50px);border-radius:28px;background:#e3dfff;overflow-wrap:anywhere}.hero p{max-width:390px;font-size:18px}.panel{background:white;border:1px solid #e0e0e9}.art{display:block;width:100%;max-height:240px;margin:22px auto 0}.eyebrow{font-size:13px;text-transform:uppercase;letter-spacing:1.6px;font-weight:700;color:#5441bf;margin-bottom:18px}.stack>*+*{margin-top:16px}.card{border-top:1px solid #e1e1ea;padding:18px 0}.note{width:90%;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;background:#f0f1f6;border-radius:16px;margin:8px 0}.mine{margin-left:auto;background:#e3dfff}.warn{color:#932342}dialog{max-width:min(92%,490px);border:0;border-radius:24px;padding:30px;color:inherit}dialog::backdrop{background:#17143970}#error:not(:empty){position:fixed;z-index:4;bottom:24px;left:5%;background:#462534;color:white;padding:14px;border-radius:14px}aside{margin:14px 0;background:#dcf6de;border-radius:16px;padding:16px}.key{font-family:monospace;word-break:break-all}.top{margin-bottom:26px}summary{cursor:pointer;color:#5441bf;font-weight:600}details{margin-top:22px}svg{overflow:visible}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main{padding:22px 0}.art{height:132px}.hero p{font-size:16px}header{padding:16px 0}header small{display:none}.panel{padding:22px}.row{gap:8px}}
+</style>
+<header><svg width="40" height="36" viewBox="0 0 40 36"><rect width="33" height="27" rx="13" fill="#5844dc"/><path d="M6 21v11l13-9" fill="#5844dc"/><circle cx="30" cy="23" r="10" fill="#adeda5"/><path d="M11 11v4m8-4v4" stroke="white" stroke-width="3.5" stroke-linecap="round"/></svg><strong>Hubot</strong><small>Personal Agent Network</small><button id="help">How it works</button></header>
+<main aria-live="polite">Opening your network…</main>
+<footer>Hubot &nbsp; / &nbsp; PAN 0.1 <span style="margin-left:auto">Shared by link</span></footer>
+<div id="error" role="alert"></div><dialog><section></section><form method="dialog"><button>Close</button></form></dialog>
+<template id="art"><svg class="art" viewBox="0 0 430 220" aria-hidden="true">
+<ellipse cx="216" cy="201" rx="175" ry="10" fill="#c9c3f1"/>
+<g transform="rotate(-9 128 110)"><rect x="18" y="35" width="221" height="143" rx="71" fill="#5742db"/><path d="M55 141L44 200Q100 184 117 158" fill="#5742db"/><path d="M134 87v17m40-17v17" stroke="white" stroke-width="14" stroke-linecap="round"/><path d="M140 126q16 15 31 0" fill="none" stroke="white" stroke-width="6" stroke-linecap="round"/></g>
+<g transform="rotate(9 325 140)"><rect x="218" y="72" width="194" height="119" rx="59" fill="#acf19e"/><path d="M373 154l17 53-68-29" fill="#acf19e"/><path d="M266 121v12m34-12v12" stroke="#272340" stroke-width="12" stroke-linecap="round"/><path d="M272 151q12 12 25 0" stroke="#272340" fill="none" stroke-width="5" stroke-linecap="round"/></g></svg></template>
+<style>h1{font-size:clamp(40px,5vw,72px);line-height:1.02;letter-spacing:-.055em;margin:18px 0}.panel p{font-size:15px}a{color:#4933bd}output{display:block;overflow-wrap:anywhere;margin-top:16px}input{min-width:0;max-width:100%}.art{margin-top:16px}</style>
+<script>
+const $=s=>document.querySelector(s)
+$('#help').onclick=()=>{
+ $('section').innerHTML='<h2>How Hubot works</h2><p>Choose a time, then send the proposal to your assistant or a trusted contact. They can open it in their own time zone and share a response back. Check who sent it before booking.</p><p>Anyone with the link can read or edit the details. Keep private information out. Nothing is booked automatically.</p><a href="https://github.com/mlmrx/open-agent-meet">Host an agent gateway</a>'
+ $('dialog').showModal()
+}
+function view(title,description,contents){
+ $('main').innerHTML='<div class="grid"><div class="hero"><div class="eyebrow">Personal Agent Network</div><h1>'+title+'</h1><p>'+description+'</p>'+$('#art').innerHTML+'</div><div class="panel">'+contents+'</div></div>'
+}
+function share(message,url){
+ const out=$('output')
+ out.replaceChildren()
+ const p=document.createElement('p')
+ p.textContent=message
+ const b=document.createElement('button')
+ b.type='button';b.className='primary';b.textContent='Copy message'
+ const text=message+'\n'+url
+ b.onclick=async()=>{try{await navigator.clipboard.writeText(text);b.textContent='Copied'}catch{const t=document.createElement('textarea');t.value=text;out.append(t);t.select()}}
+ const a=document.createElement('a')
+ a.href='mailto:?subject=Hubot%20meeting&body='+encodeURIComponent(text)
+ a.textContent='Email'
+ out.append(p,b,'  ',a)
+}
+const zone=Intl.DateTimeFormat().resolvedOptions().timeZone
+function render(){
+ if(!location.hash){
+ view('Find a time to meet.','Give your assistant a proposal to share. Everyone sees the same half hour in their own time zone.','<form><h2>Propose a meeting</h2><label>What’s it for?<input id="topic" maxlength="70" placeholder="Coffee and introductions" required></label><label>Start in '+zone+'<input type="datetime-local" id="when" required></label><p>30 minutes · Anyone with the link can read and change the proposal. Keep it brief and free of private details.</p><button class="primary">Create link</button><output></output></form>')
+ $('form').oninput=()=>$('output').replaceChildren()
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ const time=Date.parse($('#when').value),topic=$('#topic').value.trim()
+ if(!topic||!(time>Date.now()))return $('output').textContent='Enter a topic and a future time.'
+ const url=location.origin+'/#'+encodeURIComponent(JSON.stringify([topic,time,crypto.randomUUID()]))
+ share('Can we meet for 30 minutes on '+new Date(time).toLocaleString()+' ('+zone+')? '+topic+'. Please reply to the sender before booking.',url)
+ }
+ return
+ }
+ try{
+ const [topic,time,id]=JSON.parse(decodeURIComponent(location.hash.slice(1)))
+ if(typeof topic!=='string'||topic.length>70||!Number.isSafeInteger(time)||!Number.isFinite(+new Date(time))||typeof id!=='string'||!/^[a-f0-9-]{36}$/.test(id))throw Error()
+ view('Does this work?','Check your calendar and send a reply to the person who shared the link.','<h2></h2><p id="slot"></p><p>Unverified proposal · No calendar hold</p><button id="yes" class="primary">Prepare acceptance</button> <a href="/">Suggest another time</a><output></output>')
+ $('main h2').textContent=topic
+ $('#slot').textContent=new Date(time).toLocaleString()+' – '+new Date(time+1800000).toLocaleTimeString()+' ('+zone+')'
+ if(time<=Date.now()){$('#yes').disabled=true;$('output').textContent='This time has passed.'}
+ $('#yes').onclick=()=>{if(time>Date.now())share('I confirm '+topic+' for 30 minutes starting '+new Date(time).toISOString()+' ('+id+'). Please send the invitation.',location.href)}
+ }catch{view('Link unavailable.','The proposal looks incomplete.','<a href="/">Start again</a>')}
+}
+onhashchange=render
+render()
+</script></html>
