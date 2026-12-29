@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Agent Meet</title><link rel="stylesheet" href="/style.css">
+<main><header>◒ &nbsp; OPEN AGENT MEET</header>
+<h1>Find a time together.</h1>
+<p>Private session · 30 minutes · All times shown in your local time zone</p>
+<form id="login"><label>Session key <input type="password" required autocomplete="off" id="key"></label><button>Connect</button></form>
+<p id="error" role="alert"></p>
+<section hidden id="room">
+<h2 id="role"></h2><p id="status" aria-live="polite"></p>
+<form id="proposal"><label>Start <input type="datetime-local" required id="start"></label><button>Offer time</button></form>
+<div id="actions"></div><h3>Activity</h3><ol id="history"></ol>
+</section></main><script src="/app.js"></script></html>

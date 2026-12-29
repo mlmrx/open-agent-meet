@@ -1,0 +1,11 @@
+body{background:#f3f5ee;color:#173735;font:17px/1.55 system-ui;margin:0}
+main{max-width:720px;margin:8vh auto;padding:24px}
+header,h3{font:700 14px monospace;letter-spacing:2px}
+h1{font:normal clamp(38px,7vw,66px)/1.05 Georgia;margin-bottom:12px}
+form,section{padding:24px;background:white;border-radius:18px;margin-top:24px}
+input,button{font:inherit;padding:10px 14px;border-radius:8px;border:1px solid #adc4bf;margin:5px;max-width:90%;box-sizing:border-box}
+button{background:#075e53;color:white;cursor:pointer}
+button:hover{background:#003931}
+section form{padding:0}
+#error{color:#a3201a}
+li{padding:10px;border-top:1px solid #ddd}
